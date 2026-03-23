@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Authoritative Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       DESIGN TOKENS
+       ======================================== */
+    :root {
+      /* Surface Hierarchy */
+      --surface: #f7f9fb;
+      --surface-dim: #e0e6eb;
+      --surface-container-lowest: #ffffff;
+      --surface-container-low: #f0f4f7;
+      --surface-container: #e8eff3;
+      --surface-container-high: #dce5ea;
+      --surface-container-highest: #d9e4ea;
+
+      /* Primary */
+      --primary: #3a5f94;
+      --primary-dim: #2d5387;
+      --on-primary: #ffffff;
+      --primary-container: #d4e3f5;
+      --on-primary-container: #1a3a5c;
+      --primary-fixed-dim: #6b8db8;
+
+      /* Secondary */
+      --secondary-container: #e2eaf0;
+      --on-secondary-container: #3a4a54;
+
+      /* Tertiary */
+      --tertiary-container: #e4dff0;
+      --on-tertiary-container: #4a3f5c;
+
+      /* On Surface */
+      --on-surface: #2a3439;
+      --on-surface-variant: #566166;
+      --on-primary-fixed: #3a5f94;
+
+      /* Outline */
+      --outline: #748990;
+      --outline-variant: #a9b4b9;
+
+      /* Spacing Scale */
+      --spacing-1: 0.25rem;
+      --spacing-2: 0.5rem;
+      --spacing-3: 0.75rem;
+      --spacing-4: 1rem;
+      --spacing-6: 1.5rem;
+      --spacing-8: 2rem;
+      --spacing-10: 2.5rem;
+      --spacing-12: 3rem;
+      --spacing-16: 4rem;
+      --spacing-20: 5rem;
+      --spacing-24: 6rem;
+
+      /* Radius */
+      --rounded-sm: 0.25rem;
+      --rounded-md: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Shadows */
+      --shadow-ambient: 0 12px 40px rgba(42, 52, 57, 0.06);
+      --ghost-border: rgba(169, 180, 185, 0.15);
+    }
+
+    /* ========================================
+       RESET & BASE
+       ======================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--surface);
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    /* ========================================
+       TYPOGRAPHY
+       ======================================== */
+    .display-lg {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+
+    .display-md {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 2.75rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+    }
+
+    .display-sm {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .headline-lg {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .headline-md {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .title-lg {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .title-md {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .body-lg {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .body-md {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .body-sm {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+    }
+
+    .label-md {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .text-variant {
+      color: var(--on-surface-variant);
+    }
+
+    /* ========================================
+       GLASSMORPHISM NAV
+       ======================================== */
+    .nav-glass {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(247, 249, 251, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--ghost-border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--spacing-4) var(--spacing-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: 'Public Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-3);
+    }
+
+    .nav-brand-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dim));
+      border-radius: var(--rounded-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-brand-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--spacing-1);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--spacing-2) var(--spacing-3);
+      border-radius: var(--rounded-md);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .nav-links a.active {
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    /* ========================================
+       EXECUTIVE BRIEF HEADER
+       ======================================== */
+    .executive-brief {
+      background: var(--surface-dim);
+      padding: var(--spacing-24) var(--spacing-8);
+      padding-left: var(--spacing-20);
+      margin-top: 64px;
+    }
+
+    .executive-brief-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .executive-brief .label-md {
+      color: var(--primary);
+      margin-bottom: var(--spacing-4);
+      display: inline-block;
+    }
+
+    .executive-brief .display-md {
+      max-width: 720px;
+      margin-bottom: var(--spacing-6);
+    }
+
+    .executive-brief .body-lg {
+      color: var(--on-surface-variant);
+      max-width: 560px;
+    }
+
+    .brief-meta {
+      display: flex;
+      gap: var(--spacing-8);
+      margin-top: var(--spacing-8);
+    }
+
+    .brief-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-1);
+    }
+
+    /* ========================================
+       LAYOUT
+       ======================================== */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--spacing-16) var(--spacing-8);
+    }
+
+    .section-header {
+      margin-bottom: var(--spacing-12);
+    }
+
+    .section-header .label-md {
+      color: var(--primary);
+      margin-bottom: var(--spacing-3);
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-8);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--spacing-6);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: var(--spacing-6);
+    }
+
+    /* ========================================
+       SURFACE BLOCKS (no borders!)
+       ======================================== */
+    .surface-block {
+      background: var(--surface-container-low);
+      padding: var(--spacing-12);
+      border-radius: var(--rounded-lg);
+    }
+
+    .surface-block-elevated {
+      background: var(--surface-container-highest);
+      padding: var(--spacing-8);
+      border-radius: var(--rounded-lg);
+    }
+
+    /* ========================================
+       CARDS (No divider lines)
+       ======================================== */
+    .policy-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--spacing-6) var(--spacing-8);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .policy-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--primary-fixed-dim);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .policy-card:hover {
+      background: var(--surface-container-lowest);
+      box-shadow: var(--shadow-ambient);
+    }
+
+    .policy-card:hover::before {
+      opacity: 1;
+    }
+
+    .policy-card .label-md {
+      color: var(--primary);
+      margin-bottom: var(--spacing-3);
+    }
+
+    .policy-card .title-lg {
+      margin-bottom: var(--spacing-2);
+    }
+
+    .policy-card .body-md {
+      color: var(--on-surface-variant);
+    }
+
+    .policy-card-footer {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      margin-top: var(--spacing-6);
+    }
+
+    /* High-Focus Card */
+    .card-high-focus {
+      background: var(--surface-container-lowest);
+      border-radius: var(--rounded-lg);
+      padding: var(--spacing-8);
+      box-shadow: var(--shadow-ambient);
+    }
+
+    /* ========================================
+       BUTTONS
+       ======================================== */
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: var(--spacing-3) var(--spacing-6);
+      border-radius: var(--rounded-md);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dim));
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 16px rgba(58, 95, 148, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-tertiary {
+      background: transparent;
+      color: var(--on-primary-fixed);
+    }
+
+    .btn-tertiary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-lg {
+      padding: var(--spacing-4) var(--spacing-8);
+      font-size: 1rem;
+    }
+
+    /* ========================================
+       INPUT FIELDS
+       ======================================== */
+    .input-field {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      padding: var(--spacing-3) var(--spacing-4);
+      background: var(--surface-container-lowest);
+      border: none;
+      border-bottom: 1px solid var(--ghost-border);
+      border-radius: var(--rounded-sm) var(--rounded-sm) 0 0;
+      color: var(--on-surface);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field::placeholder {
+      color: var(--outline);
+    }
+
+    .input-field:focus {
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+
+    .input-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    /* ========================================
+       CHIPS
+       ======================================== */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      padding: var(--spacing-2) var(--spacing-4);
+      border-radius: var(--rounded-full);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip-action {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .chip-action:hover {
+      background: var(--surface-container-high);
+    }
+
+    .chip-selection {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .chip-selection:hover {
+      background: var(--surface-container-highest);
+    }
+
+    .chip-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* ========================================
+       STAT BLOCKS
+       ======================================== */
+    .stat-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-1);
+    }
+
+    .stat-value {
+      font-family: 'Public Sans', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* ========================================
+       HERO CTA
+       ======================================== */
+    .hero-cta {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dim));
+      border-radius: var(--rounded-lg);
+      padding: var(--spacing-16) var(--spacing-12);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-cta::after {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+    }
+
+    .hero-cta .display-sm {
+      color: white;
+      margin-bottom: var(--spacing-4);
+      max-width: 480px;
+    }
+
+    .hero-cta .body-lg {
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 420px;
+      margin-bottom: var(--spacing-8);
+    }
+
+    .hero-cta .btn {
+      background: white;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hero-cta .btn:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ========================================
+       DATA TABLE (no dividers, spacing only)
+       ======================================== */
+    .data-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-4);
+    }
+
+    .data-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-4) var(--spacing-6);
+      background: var(--surface-container-lowest);
+      border-radius: var(--rounded-md);
+      transition: background 0.2s;
+    }
+
+    .data-list-item:hover {
+      background: var(--surface-container-low);
+    }
+
+    .data-list-item-left {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+    }
+
+    .data-list-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-md);
+      background: var(--primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .data-list-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--primary);
+    }
+
+    /* ========================================
+       GLASSMORPHISM MODAL
+       ======================================== */
+    .glass-panel {
+      background: rgba(247, 249, 251, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--ghost-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--spacing-8);
+      box-shadow: var(--shadow-ambient);
+    }
+
+    /* ========================================
+       PROGRESS / STATUS
+       ======================================== */
+    .progress-bar {
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dim));
+      transition: width 0.5s ease;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      padding: var(--spacing-1) var(--spacing-3);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-badge-active {
+      background: #dff5e3;
+      color: #2d6a3e;
+    }
+
+    .status-badge-pending {
+      background: #fff4d6;
+      color: #7a5c1e;
+    }
+
+    .status-badge-review {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* ========================================
+       SECTION DIVIDERS (tonal, no lines!)
+       ======================================== */
+    .tonal-break {
+      background: var(--surface-container-low);
+      padding: var(--spacing-16) 0;
+    }
+
+    .tonal-break-elevated {
+      background: var(--surface-container);
+      padding: var(--spacing-16) 0;
+    }
+
+    /* ========================================
+       AVATAR
+       ======================================== */
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Public Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      color: var(--on-primary-container);
+    }
+
+    /* ========================================
+       RESPONSIVE
+       ======================================== */
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .display-lg { font-size: 2.5rem; }
+      .display-md { font-size: 2rem; }
+      .display-sm { font-size: 1.75rem; }
+      .executive-brief { padding-left: var(--spacing-8); }
+      .brief-meta { flex-direction: column; gap: var(--spacing-4); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ GLASSMORPHISM NAV ============ -->
+  <nav class="nav-glass">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <div class="nav-brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l7 3.5v7.64l-7 3.5-7-3.5V7.68l7-3.5z"/></svg>
+        </div>
+        Policy Framework
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Dashboard</a></li>
+        <li><a href="#">Policies</a></li>
+        <li><a href="#">Analytics</a></li>
+        <li><a href="#">Reports</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ EXECUTIVE BRIEF HEADER ============ -->
+  <header class="executive-brief">
+    <div class="executive-brief-inner">
+      <span class="label-md">Executive Briefing &mdash; March 2026</span>
+      <h1 class="display-md">National AI Policy<br>Implementation Framework</h1>
+      <p class="body-lg text-variant">A comprehensive overview of active directives, compliance milestones, and strategic priorities shaping the current policy landscape.</p>
+      <div class="brief-meta">
+        <div class="brief-meta-item">
+          <span class="label-md text-variant">Status</span>
+          <span class="status-badge status-badge-active"><span class="status-dot"></span> Active</span>
+        </div>
+        <div class="brief-meta-item">
+          <span class="label-md text-variant">Last Updated</span>
+          <span class="body-md">March 21, 2026</span>
+        </div>
+        <div class="brief-meta-item">
+          <span class="label-md text-variant">Classification</span>
+          <span class="body-md">Unclassified &mdash; Public</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ STATS ROW ============ -->
+  <div class="tonal-break">
+    <div class="section" style="padding-top: 0; padding-bottom: 0;">
+      <div class="grid-4">
+        <div class="stat-block">
+          <span class="stat-value">147</span>
+          <span class="stat-label">Active Directives</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-value">89%</span>
+          <span class="stat-label">Agency Compliance</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-value">34</span>
+          <span class="stat-label">Pending Reviews</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-value">12</span>
+          <span class="stat-label">Priority Actions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ POLICY CARDS ============ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="label-md">Priority Initiatives</span>
+      <h2 class="headline-lg">Active Policy Directives</h2>
+    </div>
+    <div class="grid-3">
+      <div class="policy-card">
+        <span class="label-md">AI Governance</span>
+        <h3 class="title-lg">Federal AI Risk Assessment Standards</h3>
+        <p class="body-md text-variant">Establishing mandatory risk evaluation frameworks for AI systems deployed across federal agencies.</p>
+        <div class="policy-card-footer">
+          <span class="status-badge status-badge-active"><span class="status-dot"></span> Active</span>
+          <span class="body-sm text-variant">Updated 2 days ago</span>
+        </div>
+      </div>
+      <div class="policy-card">
+        <span class="label-md">Data Privacy</span>
+        <h3 class="title-lg">Cross-Border Data Transfer Protocol</h3>
+        <p class="body-md text-variant">Updated guidelines for international data sharing agreements with allied nations.</p>
+        <div class="policy-card-footer">
+          <span class="status-badge status-badge-review"><span class="status-dot"></span> In Review</span>
+          <span class="body-sm text-variant">Updated 5 days ago</span>
+        </div>
+      </div>
+      <div class="policy-card">
+        <span class="label-md">Cybersecurity</span>
+        <h3 class="title-lg">Critical Infrastructure Protection Act</h3>
+        <p class="body-md text-variant">Strengthening cybersecurity requirements for energy, water, and transportation systems.</p>
+        <div class="policy-card-footer">
+          <span class="status-badge status-badge-pending"><span class="status-dot"></span> Pending</span>
+          <span class="body-sm text-variant">Updated 1 week ago</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TWO-COLUMN: CTA + GLASS PANEL ============ -->
+  <div class="tonal-break">
+    <div class="section" style="padding-top: 0; padding-bottom: 0;">
+      <div class="grid-2">
+        <div class="hero-cta">
+          <h2 class="display-sm">Submit a New Policy Proposal</h2>
+          <p class="body-lg">Start the formal review process for new AI governance directives and inter-agency frameworks.</p>
+          <button class="btn btn-lg">Begin Submission</button>
+        </div>
+        <div class="glass-panel">
+          <span class="label-md text-variant" style="display: block; margin-bottom: var(--spacing-6);">Quick Search</span>
+          <div class="input-group" style="margin-bottom: var(--spacing-6);">
+            <label>Policy Title or ID</label>
+            <input class="input-field" type="text" placeholder="e.g., AI-GOV-2026-001">
+          </div>
+          <div class="input-group" style="margin-bottom: var(--spacing-6);">
+            <label>Issuing Agency</label>
+            <input class="input-field" type="text" placeholder="e.g., OSTP, OMB, NIST">
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-2); margin-bottom: var(--spacing-6);">
+            <span class="chip chip-active">All</span>
+            <span class="chip chip-action">Executive Orders</span>
+            <span class="chip chip-action">Memoranda</span>
+            <span class="chip chip-selection">Standards</span>
+            <span class="chip chip-action">Guidelines</span>
+          </div>
+          <button class="btn btn-primary" style="width: 100%;">Search Policies</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DATA LIST ============ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="label-md">Recent Activity</span>
+      <h2 class="headline-lg">Compliance Timeline</h2>
+    </div>
+    <div class="data-list">
+      <div class="data-list-item">
+        <div class="data-list-item-left">
+          <div class="data-list-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </div>
+          <div>
+            <span class="title-md">NIST AI 600-1 Compliance Deadline</span>
+            <span class="body-sm text-variant" style="display: block;">All agencies must submit initial risk assessments</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--spacing-4);">
+          <span class="status-badge status-badge-active"><span class="status-dot"></span> Complete</span>
+          <span class="body-sm text-variant">Mar 15</span>
+        </div>
+      </div>
+      <div class="data-list-item">
+        <div class="data-list-item-left">
+          <div class="data-list-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <div>
+            <span class="title-md">Cross-Agency Data Sharing Review</span>
+            <span class="body-sm text-variant" style="display: block;">Joint review session with DHS, DOE, and DOD representatives</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--spacing-4);">
+          <span class="status-badge status-badge-review"><span class="status-dot"></span> In Progress</span>
+          <span class="body-sm text-variant">Mar 28</span>
+        </div>
+      </div>
+      <div class="data-list-item">
+        <div class="data-list-item-left">
+          <div class="data-list-icon">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          </div>
+          <div>
+            <span class="title-md">AI Procurement Standards Publication</span>
+            <span class="body-sm text-variant" style="display: block;">Final guidelines for AI vendor evaluation and selection</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--spacing-4);">
+          <span class="status-badge status-badge-pending"><span class="status-dot"></span> Upcoming</span>
+          <span class="body-sm text-variant">Apr 12</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HIGH-FOCUS CARDS ON TONAL BASE ============ -->
+  <div class="tonal-break">
+    <div class="section" style="padding-top: 0; padding-bottom: 0;">
+      <div class="section-header">
+        <span class="label-md">Insights</span>
+        <h2 class="headline-lg">Agency Compliance Overview</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card-high-focus">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--spacing-6);">
+            <div>
+              <h3 class="title-lg">Department of Energy</h3>
+              <span class="body-sm text-variant">12 active directives</span>
+            </div>
+            <span class="status-badge status-badge-active"><span class="status-dot"></span> On Track</span>
+          </div>
+          <div style="margin-bottom: var(--spacing-3);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-2);">
+              <span class="body-sm">Overall Compliance</span>
+              <span class="body-sm" style="font-weight: 600;">94%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-bar-fill" style="width: 94%;"></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: var(--spacing-2); margin-top: var(--spacing-4);">
+            <span class="chip chip-action">AI Safety</span>
+            <span class="chip chip-selection">Energy Grid</span>
+          </div>
+        </div>
+        <div class="card-high-focus">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--spacing-6);">
+            <div>
+              <h3 class="title-lg">Department of Defense</h3>
+              <span class="body-sm text-variant">18 active directives</span>
+            </div>
+            <span class="status-badge status-badge-review"><span class="status-dot"></span> In Review</span>
+          </div>
+          <div style="margin-bottom: var(--spacing-3);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-2);">
+              <span class="body-sm">Overall Compliance</span>
+              <span class="body-sm" style="font-weight: 600;">78%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-bar-fill" style="width: 78%;"></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: var(--spacing-2); margin-top: var(--spacing-4);">
+            <span class="chip chip-action">Autonomous Systems</span>
+            <span class="chip chip-selection">Cybersecurity</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ COMPONENT SHOWCASE ============ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="label-md">Design System</span>
+      <h2 class="headline-lg">Component Reference</h2>
+    </div>
+
+    <div class="surface-block" style="margin-bottom: var(--spacing-8);">
+      <h3 class="headline-md" style="margin-bottom: var(--spacing-6);">Buttons</h3>
+      <div style="display: flex; gap: var(--spacing-4); flex-wrap: wrap; align-items: center;">
+        <button class="btn btn-primary btn-lg">Primary Action</button>
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-tertiary">Tertiary</button>
+      </div>
+    </div>
+
+    <div class="surface-block" style="margin-bottom: var(--spacing-8);">
+      <h3 class="headline-md" style="margin-bottom: var(--spacing-6);">Input Fields</h3>
+      <div class="grid-2">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input class="input-field" type="text" placeholder="Enter your name">
+        </div>
+        <div class="input-group">
+          <label>Email Address</label>
+          <input class="input-field" type="email" placeholder="name@agency.gov">
+        </div>
+      </div>
+    </div>
+
+    <div class="surface-block" style="margin-bottom: var(--spacing-8);">
+      <h3 class="headline-md" style="margin-bottom: var(--spacing-6);">Chips &amp; Tags</h3>
+      <div style="display: flex; gap: var(--spacing-2); flex-wrap: wrap;">
+        <span class="chip chip-action">Action Chip</span>
+        <span class="chip chip-selection">Selection Chip</span>
+        <span class="chip chip-active">Active Filter</span>
+        <span class="chip chip-action">Executive Order</span>
+        <span class="chip chip-selection">Regulation</span>
+        <span class="chip chip-action">Memorandum</span>
+      </div>
+    </div>
+
+    <div class="surface-block">
+      <h3 class="headline-md" style="margin-bottom: var(--spacing-6);">Typography Scale</h3>
+      <div style="display: flex; flex-direction: column; gap: var(--spacing-6);">
+        <div>
+          <span class="label-md text-variant">Display Large &mdash; Public Sans 3.5rem</span>
+          <p class="display-lg" style="margin-top: var(--spacing-2);">The Dossier</p>
+        </div>
+        <div>
+          <span class="label-md text-variant">Display Medium &mdash; Public Sans 2.75rem</span>
+          <p class="display-md" style="margin-top: var(--spacing-2);">Executive Summary</p>
+        </div>
+        <div>
+          <span class="label-md text-variant">Headline Large &mdash; Public Sans 1.75rem</span>
+          <p class="headline-lg" style="margin-top: var(--spacing-2);">Policy Framework Overview</p>
+        </div>
+        <div>
+          <span class="label-md text-variant">Body Large &mdash; Inter 1rem</span>
+          <p class="body-lg" style="margin-top: var(--spacing-2);">Dense policy text remains legible at smaller sizes through Inter's tall x-height, ensuring readability across all contexts.</p>
+        </div>
+        <div>
+          <span class="label-md text-variant">Label Medium &mdash; Inter 0.75rem Caps</span>
+          <p class="label-md" style="margin-top: var(--spacing-2);">Stamped Metadata Tag</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background: var(--surface-container); padding: var(--spacing-12) 0;">
+    <div class="section" style="padding-top: 0; padding-bottom: 0;">
+      <div class="grid-3">
+        <div>
+          <div class="nav-brand" style="margin-bottom: var(--spacing-4);">
+            <div class="nav-brand-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l7 3.5v7.64l-7 3.5-7-3.5V7.68l7-3.5z" fill="white"/></svg>
+            </div>
+            Policy Framework
+          </div>
+          <p class="body-sm text-variant">The Authoritative Editorial Design System. Built for clarity, trust, and modern governance.</p>
+        </div>
+        <div>
+          <span class="label-md text-variant" style="display: block; margin-bottom: var(--spacing-4);">Quick Links</span>
+          <div style="display: flex; flex-direction: column; gap: var(--spacing-3);">
+            <a href="#" style="color: var(--on-surface-variant); text-decoration: none; font-size: 0.875rem;">Dashboard</a>
+            <a href="#" style="color: var(--on-surface-variant); text-decoration: none; font-size: 0.875rem;">Policy Library</a>
+            <a href="#" style="color: var(--on-surface-variant); text-decoration: none; font-size: 0.875rem;">Compliance Reports</a>
+          </div>
+        </div>
+        <div>
+          <span class="label-md text-variant" style="display: block; margin-bottom: var(--spacing-4);">Resources</span>
+          <div style="display: flex; flex-direction: column; gap: var(--spacing-3);">
+            <a href="#" style="color: var(--on-surface-variant); text-decoration: none; font-size: 0.875rem;">Documentation</a>
+            <a href="#" style="color: var(--on-surface-variant); text-decoration: none; font-size: 0.875rem;">API Reference</a>
+            <a href="#" style="color: var(--on-surface-variant); text-decoration: none; font-size: 0.875rem;">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
